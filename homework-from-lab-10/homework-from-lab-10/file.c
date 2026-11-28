@@ -6,20 +6,15 @@
 #include <locale.h>
 #include <math.h>
 
-
-double task();
-
+float area_triangle(float opposite, float adjacent);
+float draw_triangle(char a, float opposite, float adjacent);
+float print_params(float opposite, float adjacent, double tan);
 
 int main() {
 
     // Кодировка
     setlocale(LC_ALL, ".UTF-8");
 
-    task();
-    return 0;
-}
-
-double task() {
     double a; int b; char c;
     char i;
     puts("Введите символ, из которого будет строиться фигура: ");
@@ -33,7 +28,8 @@ double task() {
 
     puts("1 - рассчитать площадь\n"
         "2 - вывести определение фигуры\n"
-        "3 - нарисовать фигуру\n");
+        "3 - нарисовать фигуру\n"
+        "4 - вывести параметры фигуры\n");
     scanf(" %c", &i);
 
     double oppositeLen = round(tan(a * M_PI / 180) * b);
@@ -41,7 +37,7 @@ double task() {
 
     switch (i) {
     case '1':
-        printf("Площадь фигуры: %lf\n", oppositeLen * adjacentLen / 2);
+        printf("Площадь фигуры: %lf\n", area_triangle(oppositeLen, adjacentLen));
         break;
 
     case '2':
@@ -50,24 +46,36 @@ double task() {
         break;
 
     case '3':
-        for (int row = 1; row <= oppositeLen; row++)
-        {
-            double spacesInRow = adjacentLen - (adjacentLen / oppositeLen) * row;
-            for (int i = 1; i <= spacesInRow; i++) {
-                printf("  ");
-            }
-
-            for (int col = 1; col <= ceil(adjacentLen - spacesInRow); col++) {
-                printf("%2c", c);
-            }
-
-            printf("\n");
-        }
+        draw_triangle(c, oppositeLen, adjacentLen);
         break;
-    
+    case '4':
+        print_params(oppositeLen, adjacentLen, tan(a * M_PI / 180));
+        break;
     default:
         puts("Вы ничего не выбрали");
     }
 
-    return 0.;
+    return 0;
+}
+
+float area_triangle(float opposite, float adjacent) {
+    return opposite * adjacent / 2;
+}
+float draw_triangle(char a, float opposite, float adjacent) {
+    for (int row = 1; row <= opposite; row++)
+    {
+        double spacesInRow = adjacent - (adjacent / opposite) * row;
+        for (int i = 1; i <= spacesInRow; i++) {
+            printf("  ");
+        }
+
+        for (int col = 1; col <= ceil(adjacent - spacesInRow); col++) {
+            printf("%2c", a);
+        }
+
+        printf("\n");
+    }
+}
+float print_params(float opposite, float adjacent, double tan) {
+    printf("Тангенс а: %lf, прилежащий катет: %f, противолежащий катет: %f", tan, adjacent, opposite);
 }
